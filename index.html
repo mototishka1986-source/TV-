@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моё ТВ</title>
+<style>
+body{margin:0;padding:5% 4%;background:#17324d;color:#fff;font-family:Tahoma,Verdana,sans-serif;text-align:center}
+h1{font-size:40px;margin:0 0 30px}
+a{display:inline-block;width:28%;min-width:240px;margin:1.5%;padding:48px 0;font-size:34px;color:#17324d;background:#e8eef3;text-decoration:none;border:8px solid #17324d}
+a:focus,a:hover{background:#ffd23f;border-color:#fff;outline:0}
+p{font-size:20px;color:#c3d3e0}
+</style>
+</head>
+<body>
+<h1>Что смотрим?</h1>
+<div id="menu">
+<a href="https://www.youtube.com/">YouTube</a>
+<a href="https://hd.kinopoisk.ru/">Кинопоиск</a>
+<a href="https://megogo.net/">MEGOGO</a>
+<a href="https://rutube.ru/">RUTUBE</a>
+<a href="https://www.ivi.ru/">Иви</a>
+<a href="https://okko.tv/">Okko</a>
+</div>
+<p>Стрелки выбирают, OK или Enter открывает. Чтобы вернуться, нажмите «Назад».</p>
+<script>
+// ES5, чтобы работало и в старых браузерах
+var items = document.getElementById('menu').getElementsByTagName('a');
+var current = 0;
+items[0].focus();
+document.onkeydown = function (e) {
+  e = e || window.event;
+  var k = e.keyCode;
+  if (k < 37 || k > 40) return true;
+  for (var j = 0; j < items.length; j++) if (items[j] === document.activeElement) current = j;
+  var row = 0;
+  while (row < items.length && items[row].offsetTop === items[0].offsetTop) row++;
+  var step = k === 37 ? -1 : k === 39 ? 1 : k === 38 ? -row : row;
+  current = (current + step + items.length) % items.length;
+  items[current].focus();
+  return false;
+};
+</script>
+</body>
+</html>
